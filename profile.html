@@ -1,0 +1,99 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectHub - My Profile</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        body {
+            background: #f4f2fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .profile-container h2 {
+            color: #5938e8;
+            margin-bottom: 20px;
+        }
+
+        .profile-container label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        .profile-container textarea,
+        .profile-container input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            box-sizing: border-box;
+        }
+
+        .profile-container textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .profile-container button {
+            background: #5938e8;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .profile-container a {
+            color: #5938e8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+
+    <p>Welcome, <strong>{{ request.user.username }}</strong>!</p>
+
+    <form method="POST" action="{% url 'profile' %}">
+        {% csrf_token %}
+
+        <label>About Me</label>
+        <textarea name="bio"
+                  placeholder="Write about yourself...">{{ profile.bio }}</textarea>
+
+        <label>Profile Image URL</label>
+        <input type="url"
+               name="profile_image"
+               value="{{ profile.profile_image }}"
+               placeholder="Enter image URL">
+
+        <button type="submit">Save Profile</button>
+    </form>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</div>
+
+</body>
+</html>

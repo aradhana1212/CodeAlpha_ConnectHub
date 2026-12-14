@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectHub - Social Media</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ConnectHub</h1>
+        <p>Connect • Share • Discover</p>
+    </header>
+
+    <main>
+        <section class="post-box">
+            <h2>Create a Post</h2>
+            <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+            <button onclick="createPost()">Share Post</button>
+        </section>
+
+        <section>
+            <h2>Recent Posts</h2>
+            <div id="posts">
+                <p>No posts yet. Be the first to share!</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
